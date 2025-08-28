@@ -1,0 +1,26 @@
+{% extends 'account/base.html' %}
+{% load i18n %}
+{% block title %}Login · Campus Users{% endblock %}
+{% block account_content %}
+<h1 class="text-xl font-bold mb-4">Login</h1>
+<form method="post" action="{% url 'account_login' %}" class="space-y-3">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div>
+    <label class="block text-sm mb-1">Email</label>
+    {{ form.login.as_widget(attrs={"class": "w-full border border-slate-300 rounded-md px-3 py-2"}) }}
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Password</label>
+    {{ form.password.as_widget(attrs={"class": "w-full border border-slate-300 rounded-md px-3 py-2"}) }}
+  </div>
+  <div class="flex items-center justify-between text-sm">
+    <label class="inline-flex items-center gap-2">
+      {{ form.remember }} <span>Remember me</span>
+    </label>
+    <a href="{% url 'account_reset_password' %}" class="text-indigo-600 hover:underline">Forgot?</a>
+  </div>
+  <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-md py-2">Login</button>
+</form>
+<p class="text-sm text-slate-600 mt-4">No account? <a href="{% url 'account_signup' %}" class="text-indigo-600 hover:underline">Sign up</a></p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Home · Campus Users{% endblock %}
+{% block content %}
+<section class="grid md:grid-cols-2 gap-8 items-center">
+  <div>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Welcome to <span class="text-indigo-600">Campus Users</span></h1>
+    <p class="text-slate-600 mb-6">A minimal Django project with email-based authentication, verification, and an aesthetic Tailwind CSS UI.</p>
+    {% if not user.is_authenticated %}
+      <div class="space-x-3">
+        <a href="/accounts/signup/" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md">Create account</a>
+        <a href="/accounts/login/" class="inline-block border border-slate-300 hover:bg-slate-50 px-4 py-2 rounded-md">Login</a>
+      </div>
+    {% else %}
+      <a href="/admin/" class="inline-block border border-slate-300 hover:bg-slate-50 px-4 py-2 rounded-md">Go to Admin</a>
+    {% endif %}
+  </div>
+  <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200">
+    <h2 class="font-semibold text-slate-800 mb-4">Features</h2>
+    <ul class="list-disc list-inside text-slate-600 space-y-1">
+      <li>Email as username with custom user model</li>
+      <li>Email verification via django-allauth</li>
+      <li>Password reset and management</li>
+      <li>Clean Tailwind UI</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

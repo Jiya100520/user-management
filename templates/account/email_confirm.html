@@ -1,0 +1,15 @@
+{% extends 'account/base.html' %}
+{% block title %}Confirm email · Campus Users{% endblock %}
+{% block account_content %}
+<h1 class="text-xl font-bold mb-4">Confirm your email</h1>
+{% if confirmation %}
+  <p class="text-slate-600 mb-4">Please confirm that <strong>{{ confirmation.email_address.email }}</strong> belongs to you.</p>
+  <form method="post" action="{% url 'account_confirm_email' confirmation.key %}" class="space-y-3">
+    {% csrf_token %}
+    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-md py-2">Confirm</button>
+  </form>
+{% else %}
+  <p class="text-slate-600">This confirmation link is invalid or has expired.</p>
+{% endif %}
+{% endblock %}
+

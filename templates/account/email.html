@@ -1,0 +1,58 @@
+{% extends 'account/base.html' %}
+{% load i18n %}
+{% block title %}Emails · Campus Users{% endblock %}
+{% block account_content %}
+<h1 class="text-xl font-bold mb-4">Manage emails</h1>
+<form method="post" action="{% url 'account_email' %}" class="space-y-4">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div>
+    <label class="block text-sm mb-1">Add email</label>
+    {{ add_email_form.email.as_widget(attrs={"class": "w-full border border-slate-300 rounded-md px-3 py-2"}) }}
+  </div>
+  <button name="action_add" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-md py-2">Add</button>
+</form>
+
+{% if emailaddresses %}
+  <div class="mt-6">
+    <h2 class="font-semibold mb-2">Your addresses</h2>
+    <ul class="space-y-2">
+      {% for emailaddress in emailaddresses %}
+      <li class="flex items-center justify-between border border-slate-200 rounded-md px-3 py-2">
+        <div>
+          <span class="font-medium">{{ emailaddress.email }}</span>
+          {% if emailaddress.verified %}
+            <span class="ml-2 text-xs text-green-700 bg-green-100 px-2 py-0.5 rounded">Verified</span>
+          {% else %}
+            <span class="ml-2 text-xs text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Unverified</span>
+          {% endif %}
+          {% if emailaddress.primary %}
+            <span class="ml-2 text-xs text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Primary</span>
+          {% endif %}
+        </div>
+        <div class="space-x-2 text-sm">
+          <form method="post" action="{% url 'account_email' %}" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="email" value="{{ emailaddress.email }}">
+            <button name="action_primary" class="border border-slate-300 hover:bg-slate-50 px-2 py-1 rounded">Make primary</button>
+          </form>
+          {% if not emailaddress.verified %}
+          <form method="post" action="{% url 'account_email' %}" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="email" value="{{ emailaddress.email }}">
+            <button name="action_send" class="border border-slate-300 hover:bg-slate-50 px-2 py-1 rounded">Resend</button>
+          </form>
+          {% endif %}
+          <form method="post" action="{% url 'account_email' %}" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="email" value="{{ emailaddress.email }}">
+            <button name="action_remove" class="text-rose-700 border border-rose-200 hover:bg-rose-50 px-2 py-1 rounded">Remove</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+{% endblock %}
+

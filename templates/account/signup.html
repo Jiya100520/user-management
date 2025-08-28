@@ -1,0 +1,18 @@
+{% extends 'account/base.html' %}
+{% block title %}Sign up · Campus Users{% endblock %}
+{% block account_content %}
+<h1 class="text-xl font-bold mb-4">Create account</h1>
+<form method="post" action="{% url 'account_signup' %}" class="space-y-3">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+  <div>
+    <label class="block text-sm mb-1">{{ field.label }}</label>
+    {{ field }}
+    {% if field.errors %}<p class="text-xs text-rose-600">{{ field.errors|striptags }}</p>{% endif %}
+  </div>
+  {% endfor %}
+  <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-md py-2">Create account</button>
+</form>
+<p class="text-sm text-slate-600 mt-4">Already have an account? <a href="{% url 'account_login' %}" class="text-indigo-600 hover:underline">Login</a></p>
+{% endblock %}
